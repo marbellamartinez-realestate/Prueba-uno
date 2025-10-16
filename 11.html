@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Método C.R.E.A — Marca Personal para Emprendedoras | Reunión Estratégica</title>
+  <meta name="description" content="Acompaño a mujeres emprendedoras a dar el salto a su segunda fuente de ingresos posicionándose como expertas en Instagram con el Método C.R.E.A. Agenda tu reunión estratégica ahora." />
+  <meta name="keywords" content="marca personal, Instagram, marketing, emprendedoras, método CREA, reunión estratégica" />
+  <meta name="theme-color" content="#630abf"/>
+  <!-- Google Fonts (display=swap para evitar FOIT) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- JSON-LD: Product + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Product",
+    "name":"Método C.R.E.A con estrategia",
+    "description":"Programa de 8 semanas para construir una marca personal estratégica en Instagram dirigida a mujeres emprendedoras.",
+    "brand":"Marbella Martínez",
+    "offers":{"@type":"Offer","priceCurrency":"MXN","price":"6500","availability":"https://schema.org/InStock"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"¿Necesito experiencia previa para empezar?","acceptedAnswer":{"@type":"Answer","text":"No necesitas experiencia, te acompañamos paso a paso."}},
+      {"@type":"Question","name":"¿Cuánto tiempo toma para empezar a ver resultados?","acceptedAnswer":{"@type":"Answer","text":"Depende de tu constancia, pero muchas clientas ven cambios en las primeras semanas."}},
+      {"@type":"Question","name":"¿Qué incluye el programa?","acceptedAnswer":{"@type":"Answer","text":"Mentoría, estrategia personalizada, roadmap de contenido, guiones para Reels y soporte de implementación."}},
+      {"@type":"Question","name":"¿Cuánto tiempo tengo que dedicarle por día?","acceptedAnswer":{"@type":"Answer","text":"Recomendamos al menos 1 hora diaria para ejecutar y mantener tracción."}},
+      {"@type":"Question","name":"¿Puedo acceder desde cualquier lugar del mundo?","acceptedAnswer":{"@type":"Answer","text":"Sí, el programa es 100% online y accesible desde cualquier zona horaria."}},
+      {"@type":"Question","name":"¿Cómo empiezo?","acceptedAnswer":{"@type":"Answer","text":"Agenda tu reunión estratégica desde el botón 'Agenda tu Reunión Ahora' y te guiamos en el proceso."}}
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --primary:#630abf; --accent:#00b96b; --bg:#f7f7fb; --muted:#6b6b78; --card:#ffffff; --maxw:1200px;
+      --transition:.18s;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',Roboto,system-ui,-apple-system;background:var(--bg);color:#111;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    /* Header / Hero */
+    header{background:linear-gradient(135deg, rgba(99,10,191,0.12), rgba(99,10,191,0.04));padding:36px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .mark{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#8a3bed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+    nav a{font-weight:600;color:var(--muted);text-decoration:none}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 12px;line-height:1.02}
+    .hero p{color:var(--muted);margin:0 0 12px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:600;transition:all var(--transition) ease;box-shadow:0 6px 20px rgba(16,24,40,0.06);background:#fff}
+    .btn-primary{background:var(--primary);color:#fff;border-radius:12px}
+    .btn-primary:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(99,10,191,0.12)}
+    /* Green meeting CTA with pulse (heartbeat) */
+    .btn-meet{background:var(--accent);color:#fff;border-radius:28px;padding:14px 22px;font-size:1.02rem;position:relative;overflow:visible;box-shadow:0 8px 30px rgba(0,185,107,0.12)}
+    .btn-meet:focus{outline:3px solid rgba(0,185,107,0.12)}
+    .btn-meet .pulse{position:absolute;inset:-6px;border-radius:36px;pointer-events:none;animation:beat 1.8s infinite;opacity:.45}
+    @keyframes beat{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,185,107,0.35)}50%{transform:scale(1.02);box-shadow:0 0 30px 8px rgba(0,185,107,0.06)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,185,107,0)}}
+    .btn-meet:hover{transform:translateY(-3px) scale(1.01)}
+
+    /* FOMO countdown */
+    .fomo{display:inline-flex;align-items:center;gap:12px;background:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    .fomo time{font-weight:700;font-size:1.05rem;color:var(--primary)}
+
+    /* Right card */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.98),#fff);padding:18px;border-radius:14px;box-shadow:0 12px 30px rgba(16,24,40,0.06)}
+
+    /* VSL with parallax background */
+    .vsl-wrap{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(16,24,40,0.06)}
+    .vsl-bg{position:absolute;inset:0;background-image:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"400\"><rect width=\"100%\" height=\"100%\" fill=\"%23630abf\" fill-opacity=\"0.06\"/></svg>');background-size:cover;background-position:center;transform:translateZ(0);will-change:transform}
+    .vsl-iframe{position:relative;z-index:2}
+    .vsl-iframe iframe{width:100%;height:260px;border:0;display:block}
+
+    /* CREA interactive: no overlapping panels */
+    .crea-section{padding:48px 0;background:linear-gradient(180deg, rgba(99,10,191,0.02), transparent)}
+    .crea-grid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+    .letter{position:relative;width:86px;height:86px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:1.25rem;cursor:pointer;box-shadow:0 8px 30px rgba(16,24,40,0.06);transition:transform var(--transition);z-index:5}
+    .letter:focus{outline:3px solid rgba(99,10,191,0.08)}
+    .letter:hover{transform:translateY(-8px)}
+    /* Panel appears above everything, positioned to right on wide screens, below on narrow */
+    .panel{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);width:300px;background:var(--card);padding:14px;border-radius:12px;box-shadow:0 16px 48px rgba(16,24,40,0.12);opacity:0;pointer-events:none;transition:opacity var(--transition),transform var(--transition);z-index:60}
+    .letter:hover .panel, .letter:focus .panel{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
+    /* fallback mobile: panels below letters */
+    @media (max-width:980px){ .panel{left:50%;top:calc(100% + 12px);transform:translateX(-50%) translateY(0)} .letter:hover .panel{transform:translateX(-50%) translateY(0)} }
+
+    /* Plans carousel (3 cards responsive) */
+    .plans-section{padding:48px 0}
+    .plans-view{position:relative;overflow:hidden}
+    .plans-list{display:flex;gap:18px;transition:transform .28s ease;will-change:transform;padding:18px}
+    .plan-card{min-width:300px;flex:0 0 300px;background:var(--card);padding:20px;border-radius:14px;box-shadow:0 14px 40px rgba(16,24,40,0.06)}
+    .plans-controls{display:flex;gap:12px;justify-content:center;margin-top:12px}
+
+    /* Services stacked rectangles */
+    .services{display:flex;flex-direction:column;gap:12px;margin:28px 0}
+    .service{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 10px 28px rgba(16,24,40,0.06)}
+    .service h4{margin-bottom:6px;color:var(--primary)}
+
+    /* Testimonials improved: center & responsive */
+    .testimonials{padding:48px 0;position:relative;background-attachment:fixed;background-size:cover;background-position:center}
+    .test-stage{display:flex;align-items:center;gap:12px;justify-content:center}
+    .test-viewport{width:100%;max-width:840px;overflow:hidden}
+    .test-list{display:flex;gap:18px;transition:transform .36s cubic-bezier(.22,.9,.28,1);will-change:transform;padding:10px}
+    .test-card{flex:0 0 320px;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 12px 40px rgba(16,24,40,0.06);display:flex;gap:12px;align-items:flex-start}
+    .avatar{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#eee}
+    .test-nav{display:flex;gap:8px;justify-content:center;margin-top:12px}
+
+    /* FAQ accordion */
+    .faq{padding:48px 0;display:flex;justify-content:center}
+    .accordion{width:100%;max-width:940px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(16,24,40,0.06)}
+    .qa{border-bottom:1px solid #f1f1f6}
+    .qa button{width:100%;padding:18px;text-align:left;border:0;background:none;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+    .qa .answer{max-height:0;padding:0 18px;overflow:hidden;transition:max-height .28s ease,padding .28s ease}
+    .qa.open .answer{max-height:360px;padding:12px 18px}
+
+    /* WhatsApp floating */
+    .wa-btn{position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;z-index:1400;box-shadow:0 12px 40px rgba(0,0,0,0.18);font-size:28px;text-decoration:none;transition:transform .18s}
+    .wa-btn:hover{transform:scale(1.06)}
+
+    /* Footer */
+    footer{padding:18px 0;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1024px){ .hero{grid-template-columns:1fr} .card{order:2} .vsl-iframe iframe{height:220px} .plans-list{padding:12px} .test-card{flex:0 0 84vw} }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Navegación principal">
+      <div class="logo" aria-hidden="true">
+        <div class="mark">M</div>
+        <div>
+          <div style="font-weight:700">Marbella Martínez</div>
+          <div style="color:var(--muted);font-size:.9rem">Estratega de Marca Personal</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#crea">Método CREA</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container hero" id="hero" role="banner" aria-labelledby="heroTitle">
+      <div>
+        <p style="color:var(--primary);font-weight:700;margin:0 0 6px">Lanzamiento de tu segunda fuente de ingresos</p>
+        <h1 id="heroTitle">Posiciona tu marca personal en Instagram con el <span style="color:var(--primary)">Método C.R.E.A</span></h1>
+        <p style="color:var(--muted);margin-bottom:8px">8 semanas de estrategia, ejecución y acompañamiento para emprendedoras que quieren transformar su presencia digital en ventas reales.</p>
+
+        <!-- VSL: YouTube embed -->
+        <div class="vsl-wrap" aria-hidden="false" style="margin-top:14px">
+          <div class="vsl-bg" data-parallax="0.18" aria-hidden="true"></div>
+          <div class="vsl-iframe container" style="padding:18px;background:transparent">
+            <!-- Replace VIDEO_ID with your YouTube ID -->
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0&modestbranding=1" title="VSL - Método CREA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top:18px" role="group" aria-label="Llamadas a la acción">
+          <button class="btn btn-meet" id="open-meet" aria-haspopup="dialog" aria-controls="meetModal">
+            <span class="pulse" aria-hidden="true"></span> Agenda tu Reunión Ahora
+          </button>
+
+          <button class="btn btn-primary" onclick="document.getElementById('planes').scrollIntoView({behavior:'smooth'})">Ver Planes</button>
+
+          <div class="fomo" aria-live="polite" title="Tiempo restante promoción">
+            <span style="color:var(--muted)">Oferta termina en</span>
+            <time id="countdown">--d --:--:--</time>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Resumen del servicio">
+        <h3 style="margin:0 0 8px">Qué incluye</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);line-height:1.6">
+          <li>Estrategia personalizada de 8 semanas</li>
+          <li>Roadmap de contenido, guiones para Reels y VSL</li>
+          <li>Entrega con asesoría y reporte mensual</li>
+        </ul>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:700">Desde</div>
+            <div style="font-size:1.25rem;color:var(--primary);font-weight:700">$1,000 MXN</div>
+          </div>
+          <div style="text-align:right"><small style="color:var(--muted)">Plazas limitadas</small></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- CREA -->
+    <section id="crea" class="crea-section" aria-labelledby="creaTitle">
+      <div class="container">
+        <h2 id="creaTitle">Método <span style="color:var(--primary)">C.R.E.A</span></h2>
+        <p style="color:var(--muted);margin-bottom:18px">C - contenido con intención · R - relato con intención · E - estrategia visual y narrativa · A - acción constante · R - resultados</p>
+
+        <div class="crea-grid" role="list" aria-label="Letras del método CREA">
+          <div class="letter" tabindex="0" role="listitem" aria-labelledby="cLabel">
+            <span aria-hidden="true">C</span>
+            <div class="panel" role="dialog" aria-hidden="true" id="cPanel">
+              <strong id="cLabel">Contenido con intención</strong>
+              <p style="color:var(--muted);margin-top:8px">Contenidos estratégicos que convierten y generan autoridad.</p>
+            </div>
+          </div>
+
+          <div class="letter" tabindex="0" role="listitem" aria-labelledby="rLabel1">
+            <span aria-hidden="true">R</span>
+            <div class="panel" role="dialog" aria-hidden="true" id="rPanel1">
+              <strong id="rLabel1">Relato con intención</strong>
+              <p style="color:var(--muted);margin-top:8px">Historias que conectan y fidelizan a tu audiencia.</p>
+            </div>
+          </div>
+
+          <div class="letter" tabindex="0" role="listitem" aria-labelledby="eLabel">
+            <span aria-hidden="true">E</span>
+            <div class="panel" role="dialog" aria-hidden="true" id="ePanel">
+              <strong id="eLabel">Estrategia visual y narrativa</strong>
+              <p style="color:var(--muted);margin-top:8px">Diseño y narrativa alineados con tus objetivos de venta.</p>
+            </div>
+          </div>
+
+          <div class="letter" tabindex="0" role="listitem" aria-labelledby="aLabel">
+            <span aria-hidden="true">A</span>
+            <div class="panel" role="dialog" aria-hidden="true" id="aPanel">
+              <strong id="aLabel">Acción constante</strong>
+              <p style="color:var(--muted);margin-top:8px">Ejecución disciplinada que mantiene tracción y crecimiento.</p>
+            </div>
+          </div>
+
+          <div class="letter" tabindex="0" role="listitem" aria-labelledby="rLabel2">
+            <span aria-hidden="true">R</span>
+            <div class="panel" role="dialog" aria-hidden="true" id="rPanel2">
+              <strong id="rLabel2">Resultados</strong>
+              <p style="color:var(--muted);margin-top:8px">Análisis, ajustes y escalamiento de ventas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans (carousel) -->
+    <section id="planes" class="plans-section" aria-labelledby="plansTitle">
+      <div class="container">
+        <h2 id="plansTitle">Planes Disponibles</h2>
+        <p style="color:var(--muted);margin-bottom:12px">Elige el plan que mejor se adapte a tu fase de crecimiento. Todos incluyen diagnóstico inicial.</p>
+
+        <div class="plans-view" aria-live="polite">
+          <div class="plans-list" id="plansList" role="list">
+            <div class="plan-card" role="article" aria-label="Plan Starter">
+              <h3 style="color:var(--primary)">Starter</h3>
+              <p style="color:var(--muted)">Perfecto para quien inicia su marca personal.</p>
+              <ul style="padding-left:18px;color:var(--muted);margin-top:12px">
+                <li>Auditoría Fundacional</li>
+                <li>10 ideas de contenido + 2 reels</li>
+                <li>1 sesión estratégica</li>
+              </ul>
+              <div style="margin-top:14px;font-weight:700;color:var(--primary)">$1,000 MXN</div>
+            </div>
+
+            <div class="plan-card" role="article" aria-label="Plan Growth">
+              <h3 style="color:var(--primary)">Growth</h3>
+              <p style="color:var(--muted)">Para quien busca escalar y sistematizar ventas.</p>
+              <ul style="padding-left:18px;color:var(--muted);margin-top:12px">
+                <li>Auditoría de Marketing y Contenido</li>
+                <li>Calendario mensual + 4 reels</li>
+                <li>2 sesiones estratégicas</li>
+              </ul>
+              <div style="margin-top:14px;font-weight:700;color:var(--primary)">$3,500 MXN</div>
+            </div>
+
+            <div class="plan-card" role="article" aria-label="Plan Premium">
+              <h3 style="color:var(--primary)">Premium</h3>
+              <p style="color:var(--muted)">Acompañamiento integral para ofertas premium.</p>
+              <ul style="padding-left:18px;color:var(--muted);margin-top:12px">
+                <li>Auditoría Comercial y de Servicio</li>
+                <li>Roadmap + 8 reels y VSL</li>
+                <li>Asesoría mensual y reporte</li>
+              </ul>
+              <div style="margin-top:14px;font-weight:700;color:var(--primary)">$6,500 MXN</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plans-controls" aria-hidden="false">
+          <button class="btn" id="planPrev" aria-label="Plan anterior">◀</button>
+          <div id="planDots" style="display:flex;gap:8px;align-items:center"></div>
+          <button class="btn" id="planNext" aria-label="Plan siguiente">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services stacked rectangles -->
+    <section id="servicios" aria-labelledby="servTitle">
+      <div class="container">
+        <h2 id="servTitle">Servicios</h2>
+        <div class="services" role="list">
+          <div class="service" role="listitem">
+            <h4>Auditoría Fundacional</h4>
+            <p>Analizamos tu oferta, nicho y servicio para ver si es viable para escalar a $30.000 - $100.000 USD por mes.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>Auditoría de Marketing y Contenido</h4>
+            <p>Trabajamos en tu estrategia de contenido y anuncios, y armamos calendario de contenido e historias en Instagram para generar miles de conversaciones por mes.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>Auditoría Comercial</h4>
+            <p>Te enseñamos cómo crear un proceso de ventas que maximice la tasa de agenda, tasa de calificación, show-up rate y tasa de conversión de los leads que llegan a llamada.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>Auditoría de Servicio</h4>
+            <p>Auditamos tu entrega de servicio actual, y desbloqueamos los cuellos de botella que te impidan tener más clientes armando sistemas y contratando equipo.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>Recorrido 360</h4>
+            <p>Recorridos virtuales personalizados para empresas inmobiliarias que ofertan inmuebles de alto valor en el mercado.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>Edición profesional de vídeo</h4>
+            <p>Edición de reels, VSL y vídeos promocionales con enfoque a cierre de ventas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonios" class="testimonials" aria-labelledby="testTitle">
+      <div class="container">
+        <h2 id="testTitle">Testimonios</h2>
+
+        <div class="test-stage" style="margin-top:18px">
+          <button class="btn" id="testPrev" aria-label="Testimonio anterior">◀</button>
+
+          <div class="test-viewport" aria-live="polite">
+            <div class="test-list" id="testList" role="list">
+              <article class="test-card" role="listitem" aria-label="Testimonio Ana López">
+                <div class="avatar"><img src="/assets/test1.jpg" alt="Ana López" style="width:100%;height:100%;object-fit:cover"></div>
+                <div>
+                  <div style="font-weight:700">Ana López <span aria-hidden="true" style="color:#f5b400">★★★★★</span></div>
+                  <blockquote style="margin:8px 0;color:var(--muted)">"Con Marbella convertimos seguidores en clientes en menos de 6 semanas."</blockquote>
+                </div>
+              </article>
+
+              <article class="test-card" role="listitem" aria-label="Testimonio Laura Méndez">
+                <div class="avatar"><img src="/assets/test2.jpg" alt="Laura Méndez" style="width:100%;height:100%;object-fit:cover"></div>
+                <div>
+                  <div style="font-weight:700">Laura Méndez <span aria-hidden="true" style="color:#f5b400">★★★★★</span></div>
+                  <blockquote style="margin:8px 0;color:var(--muted)">"La estrategia CREA nos dio claridad y ventas recurrentes."</blockquote>
+                </div>
+              </article>
+
+              <article class="test-card" role="listitem" aria-label="Testimonio Mariana Pérez">
+                <div class="avatar"><img src="/assets/test3.jpg" alt="Mariana Pérez" style="width:100%;height:100%;object-fit:cover"></div>
+                <div>
+                  <div style="font-weight:700">Mariana Pérez <span aria-hidden="true" style="color:#f5b400">★★★★★</span></div>
+                  <blockquote style="margin:8px 0;color:var(--muted)">"El acompañamiento fue clave para estructurar mi oferta premium."</blockquote>
+                </div>
+              </article>
+
+              <article class="test-card" role="listitem" aria-label="Testimonio Valeria Cruz">
+                <div class="avatar"><img src="/assets/test4.jpg" alt="Valeria Cruz" style="width:100%;height:100%;object-fit:cover"></div>
+                <div>
+                  <div style="font-weight:700">Valeria Cruz <span aria-hidden="true" style="color:#f5b400">★★★★★</span></div>
+                  <blockquote style="margin:8px 0;color:var(--muted)">"Más claridad, mejores ventas y un perfil que vende por sí solo."</blockquote>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button class="btn" id="testNext" aria-label="Testimonio siguiente">▶</button>
+        </div>
+
+        <div class="test-nav" id="testDots" aria-hidden="false" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq" aria-labelledby="faqTitle">
+      <div class="accordion" role="region" aria-labelledby="faqTitle">
+        <h2 id="faqTitle" style="padding:18px 24px;border-bottom:1px solid #f1f1f6">Preguntas Frecuentes</h2>
+
+        <div class="qa">
+          <button aria-expanded="false">¿Necesito experiencia previa para empezar?<span aria-hidden="true">+</span></button>
+          <div class="answer"><p>No necesitas experiencia, te acompañamos paso a paso desde la estructura hasta la ejecución.</p></div>
+        </div>
+
+        <div class="qa">
+          <button aria-expanded="false">¿Cuánto tiempo toma para empezar a ver resultados?<span aria-hidden="true">+</span></button>
+          <div class="answer"><p>Depende de tu constancia y oferta; muchas clientas ven cambios en visibilidad y conversaciones en las primeras 2-6 semanas.</p></div>
+        </div>
+
+        <div class="qa">
+          <button aria-expanded="false">¿Qué incluye el programa?<span aria-hidden="true">+</span></button>
+          <div class="answer"><p>Incluye auditorías, roadmap, scripts para Reels/VSL, sesiones estratégicas y reportes mensuales.</p></div>
+        </div>
+
+        <div class="qa">
+          <button aria-expanded="false">¿Cuánto tiempo tengo que dedicarle por día?<span aria-hidden="true">+</span></button>
+          <div class="answer"><p>Recomendamos al menos 1 hora diaria para implementar y evaluar las acciones sugeridas.</p></div>
+        </div>
+
+        <div class="qa">
+          <button aria-expanded="false">¿Puedo acceder desde cualquier lugar del mundo?<span aria-hidden="true">+</span></button>
+          <div class="answer"><p>Sí. Todo el contenido y sesiones son 100% online y grabadas cuando es necesario.</p></div>
+        </div>
+
+        <div class="qa">
+          <button aria-expanded="false">¿Cómo empiezo?<span aria-hidden="true">+</span></button>
+          <div class="answer"><p>Haz clic en \"Agenda tu Reunión Ahora\", elige fecha y vamos a diseñar tu hoja de ruta personalizada.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo" style="background:#fff;padding:22px 0;border-top:1px solid #f1f1f6">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Marbella Martínez — Todos los derechos reservados</div>
+      <div style="color:var(--muted)">Contacto: hola@tudominio.com</div>
+    </div>
+  </footer>
+
+  <!-- Google Calendar Modal -->
+  <div id="meetModal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:20px;z-index:1500">
+    <div id="meetOverlay" style="position:absolute;inset:0;background:rgba(6,6,12,0.5);backdrop-filter:blur(3px)"></div>
+    <div style="position:relative;max-width:980px;width:100%;z-index:1510">
+      <button id="closeMeet" aria-label="Cerrar" style="position:absolute;right:-10px;top:-10px;background:#fff;border-radius:50%;border:0;padding:8px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12)">✕</button>
+      <div style="background:#fff;border-radius:12px;padding:18px;min-height:420px;overflow:hidden">
+        <h3 style="margin-top:0">Agenda tu Reunión Estratégica</h3>
+        <p style="color:var(--muted)">Selecciona fecha y completa los datos. Si el calendario no se muestra por restricciones, se abrirá en una nueva pestaña.</p>
+        <div style="height:72vh;max-height:640px;border-radius:8px;overflow:hidden;background:#fafafa">
+          <!-- Google Calendar event create template (action=TEMPLATE) -->
+          <iframe id="gcFrame" src="" title="Agenda en Google Calendar" style="width:100%;height:100%;border:0" aria-hidden="false" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp floating button (replace WA_PHONE with full number, e.g. 521XXXXXXXXXX) -->
+  <a id="waBtn" class="wa-btn" href="https://wa.me/WA_PHONE?text=Hola%2C%20quiero%20más%20info%20sobre%20el%20Método%20CREA" target="_blank" aria-label="Contactar por WhatsApp">💬</a>
+
+  <script>
+    // Basic helpers
+    const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Countdown FOMO (5 days)
+    (function countdown(){
+      const el = document.getElementById('countdown');
+      const target = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+      function tick(){
+        const now = new Date();
+        let diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (24*60*60*1000)); diff -= days*24*60*60*1000;
+        const hh = String(Math.floor(diff/3600000)).padStart(2,'0'); diff -= hh*3600000;
+        const mm = String(Math.floor(diff/60000)).padStart(2,'0'); diff -= mm*60000;
+        const ss = String(Math.floor(diff/1000)).padStart(2,'0');
+        el.textContent = `${days}d ${hh}:${mm}:${ss}`;
+        const pct = 1 - (target - now) / (5*24*60*60*1000);
+        if(pct>0.75) el.style.color = '#ff5a5f';
+        else if(pct>0.4) el.style.color = '#ffb84d';
+        else el.style.color = 'var(--primary)';
+        if(target - now <= 0) clearInterval(timer);
+      }
+      tick();
+      const timer = setInterval(tick,1000);
+    })();
+
+    /* Parallax effect for elements with data-parallax attribute */
+    (function parallax(){
+      const elems = Array.from(document.querySelectorAll('[data-parallax]'));
+      window.addEventListener('scroll', () => {
+        const top = window.scrollY;
+        elems.forEach(el => {
+          const speed = parseFloat(el.getAttribute('data-parallax')) || 0.12;
+          el.style.transform = `translateY(${top * speed}px)`;
+        });
+      }, {passive:true});
+    })();
+
+    // CREA panels accessibility: ensure panels visible on focus
+    $$('.letter').forEach(letter => {
+      const panel = letter.querySelector('.panel');
+      letter.addEventListener('focus', () => panel && (panel.style.opacity = 1));
+      letter.addEventListener('blur', () => panel && (panel.style.opacity = 0));
+    });
+
+    /* Plans carousel logic */
+    (function plans(){
+      const list = document.getElementById('plansList');
+      const items = Array.from(list.children);
+      const dots = document.getElementById('planDots');
+      let idx = 0;
+      function render(){
+        const w = items[0].offsetWidth + 18;
+        const offset = -idx * w + (document.querySelector('.plans-view').offsetWidth - items[0].offsetWidth)/2;
+        list.style.transform = `translateX(${offset}px)`;
+        Array.from(dots.children).forEach((d,i)=> d.style.opacity = i===idx?1:0.45);
+      }
+      items.forEach((_,i)=>{
+        const b = document.createElement('button'); b.className='btn'; b.setAttribute('aria-label','Ir al plan '+(i+1)); b.textContent='•';
+        b.onclick = ()=>{ idx = i; render() }; dots.appendChild(b);
+      });
+      $('#planPrev').onclick = ()=>{ idx = Math.max(0, idx-1); render(); };
+      $('#planNext').onclick = ()=>{ idx = Math.min(items.length-1, idx+1); render(); };
+      window.addEventListener('resize', render);
+      // initial
+      setTimeout(render,120);
+    })();
+
+    /* Testimonials improved carousel: center selected card and make it proportional */
+    (function tests(){
+      const list = document.getElementById('testList');
+      const cards = Array.from(list.children);
+      const dotsWrap = document.getElementById('testDots');
+      let idx = 0;
+      function render(){
+        const cardW = cards[0].offsetWidth + 18;
+        const viewport = document.querySelector('.test-viewport').offsetWidth;
+        const centerOffset = (viewport - cards[0].offsetWidth)/2;
+        const tx = -idx * cardW + centerOffset;
+        list.style.transform = `translateX(${tx}px)`;
+        // dots
+        dotsWrap.innerHTML = '';
+        cards.forEach((c,i)=>{
+          const d = document.createElement('button'); d.className='btn'; d.textContent='•';
+          d.onclick = ()=>{ idx=i; render(); };
+          d.style.opacity = i===idx?1:0.45;
+          d.setAttribute('aria-label','Ir al testimonio '+(i+1));
+          dotsWrap.appendChild(d);
+        });
+      }
+      $('#testPrev').onclick = ()=>{ idx = Math.max(0, idx-1); render(); };
+      $('#testNext').onclick = ()=>{ idx = Math.min(cards.length-1, idx+1); render(); };
+      window.addEventListener('resize', render);
+      render();
+      // autoplay (pauses on hover)
+      let autoplay = setInterval(()=>{ idx = (idx+1) % cards.length; render(); },5000);
+      document.getElementById('testList').addEventListener('mouseenter', ()=> clearInterval(autoplay));
+    })();
+
+    /* FAQ accordion (ARIA) */
+    (function faq(){
+      const qas = Array.from(document.querySelectorAll('.qa'));
+      qas.forEach(qa => {
+        const btn = qa.querySelector('button');
+        const ans = qa.querySelector('.answer');
+        btn.addEventListener('click', () => {
+          const open = qa.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open);
+          // smooth open handled via max-height in CSS
+        });
+      });
+    })();
+
+    /* Google Calendar modal */
+    (function meetModal(){
+      const openBtn = document.getElementById('open-meet');
+      const modal = document.getElementById('meetModal');
+      const close = document.getElementById('closeMeet');
+      const overlay = document.getElementById('meetOverlay');
+      const iframe = document.getElementById('gcFrame');
+      // Google Calendar TEMPLATE link, prefilled title and details; adjust ctz param as needed
+      const gcLink = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Reuni%C3%B3n+Estrat%C3%A9gica+%7C+M%C3%A9todo+CREA&details=Agenda+tu+reuni%C3%B3n+estrat%C3%A9gica+con+Marbella&location=En+L%C3%ADnea&ctz=America/Mexico_City';
+      function openModal(){
+        modal.style.display = 'flex'; modal.setAttribute('aria-hidden','false');
+        // pref attempt to embed (may be blocked by Google)
+        iframe.src = gcLink;
+        // if iframe blocked (cross origin), we fallback after a short delay to open in new tab
+        setTimeout(()=> {
+          try{
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            // if accessible, fine. if not, will throw
+          }catch(e){
+            // fallback: open in new tab so user can schedule
+            window.open(gcLink, '_blank');
+          }
+        },1200);
+      }
+      function closeModal(){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); iframe.src=''; }
+      openBtn.addEventListener('click', openModal);
+      close.addEventListener('click', closeModal);
+      overlay.addEventListener('click', closeModal);
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+    })();
+
+    /* Accessibility & images lazy attributes + alt fallback */
+    (function imgs(){
+      document.querySelectorAll('img').forEach(img=>{
+        if(!img.getAttribute('alt')) img.setAttribute('alt','Imagen descriptiva');
+        img.loading = 'lazy';
+      });
+    })();
+
+    /* Notes: Prefer reduced-motion for users */
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.documentElement.classList.add('reduce-motion');
+    }
+
+    /* Performance suggestions (to run at build step):
+       - Replace /assets/*.jpg with compressed .webp and provide srcset
+       - Minify CSS and JS, inline critical CSS for first paint
+       - Preload key fonts: <link rel="preload" href="/fonts/..." as="font" type="font/woff2" crossorigin>
+       - Serve images from CDN, enable brotli/gzip on server
+       - Use HTTP cache headers and short critical CSS
+    */
+  </script>
+</body>
+</html>
+
